@@ -9,9 +9,9 @@
   <title>ブッタちゃん（PWAテスト版） ｜ 心の声を、踊りに。</title>
   <link rel="icon" href="./assets/butta.webp">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=help-1">
   <script src="./mantras.js" defer></script>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=help-1" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,7 +23,6 @@
     <symbol id="i-lotus" viewBox="0 0 32 32"><path d="M16 24C10 19 10 12 16 6c6 6 6 13 0 18Zm0 0C9 24 4 20 3 13c4 0 7 1 10 4m3 7c7 0 12-4 13-11-4 0-7 1-10 4M5 25c4 2 8 3 11 1 4 2 8 1 11-1"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 13 8-13 8Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
   </svg>
   <header><div class="header-inner">
     <div class="brand"><span class="brand-mark"><svg><use href="#i-pig"/></svg></span><div>ブッタちゃん<small>PWA テスト版</small></div></div>
@@ -39,16 +38,14 @@
     <div class="workspace">
       <section class="card input-card" aria-labelledby="input-title">
         <div class="card-heading"><span class="icon-box"><svg><use href="#i-mic"/></svg></span><h2 id="input-title">心の声を聞かせて</h2></div>
-        <p class="input-notice" id="sensitive-notice">個人情報・パスワード・仕事の機密は、書いたり話したりしないでください。</p>
         <div class="voice-area">
-          <p class="mic-notice" id="mic-notice">マイクの音声は、文字起こしのためChromeの音声認識サービスへ送られる場合があります。文字入力も使えます。</p>
-          <div class="mic-row"><div class="wave" aria-hidden="true"></div><button id="mic" class="mic" type="button" aria-label="マイクで音声入力を始める" aria-describedby="mic-notice sensitive-notice" aria-pressed="false"><svg><use href="#i-mic"/></svg></button><div class="wave reverse" aria-hidden="true"></div></div>
+          <div class="mic-row"><div class="wave" aria-hidden="true"></div><button id="mic" class="mic" type="button" aria-label="マイクで音声入力を始める" aria-describedby="mic-hint" aria-pressed="false"><svg><use href="#i-mic"/></svg></button><div class="wave reverse" aria-hidden="true"></div></div>
           <p id="mic-hint" role="status">タップして話す</p>
         </div>
         <div class="divider"><span>または文字で入力</span></div>
         <form id="message-form">
           <label class="sr" for="message">心の声</label>
-          <div class="field"><textarea id="message" rows="2" maxlength="300" required autocomplete="off" spellcheck="false" aria-describedby="sensitive-notice" placeholder="たとえば、今日はちょっと疲れたな…"></textarea><span id="count" aria-hidden="true">0 / 300</span></div>
+          <div class="field"><textarea id="message" rows="2" maxlength="300" required autocomplete="off" spellcheck="false" placeholder="たとえば、今日はちょっと疲れたな…"></textarea><span id="count" aria-hidden="true">0 / 300</span></div>
           <div class="input-actions"><button type="submit" class="submit"><svg><use href="#i-note"/></svg>真言をループ再生</button>
           <button id="clear" type="button">入力と結果を消去</button></div>
         </form>
@@ -67,15 +64,27 @@
         <audio id="audio" preload="metadata" loop></audio>
       </section>
     </div>
-    <footer><p><svg><use href="#i-lock"/></svg><span>文字は端末内で分類します。音声入力にはChromeの音声認識を使います。アプリは入力・録音の履歴を保存しません。</span></p><button type="button" id="sources">真言と音源について</button></footer>
   </main>
-  <dialog id="info" aria-labelledby="dialog-title"><div class="dialog-inner"><form method="dialog"><button class="close" aria-label="閉じる">×</button></form><h2 id="dialog-title"></h2>
-    <div id="help-content"><ol><li>マイクをタップして話すか、入力欄に気持ちを書きます。</li><li>言葉を確認し、「真言をループ再生」を押します。スマホだけで音とダンスを楽しめます。</li><li>真言は繰り返し流れます。「停止」で音と踊りが止まります。</li></ol>
+  <dialog id="info" aria-labelledby="dialog-title"><div class="dialog-inner"><form method="dialog"><button class="close" aria-label="閉じる">×</button></form><h2 id="dialog-title">使い方</h2>
+    <details class="help-section" id="help-play"><summary>ブッタちゃんの遊び方</summary><ol><li>マイクをタップして話すか、入力欄に気持ちを書きます。</li><li>言葉を確認し、「真言をループ再生」を押します。スマホだけで音とダンスを楽しめます。</li><li>真言は繰り返し流れます。「停止」で音と踊りが止まります。</li></ol>
       <h3>ホーム画面に追加する</h3><p>AndroidのChromeで右上の「︙」から「ホーム画面に追加」（または「インストールしてショートカットを作成」）→「インストール」を選びます。追加したブッタちゃんのアイコンから起動できます。アプリの起動や音声認識には通信が必要な場合があります。</p>
       <h3>画面を閉じるとき・音が出ないとき</h3><p>画面ロックやアプリ切り替え後は、端末によって再生が続いたり中断したりします。確実に止めるには先に「停止」を押してください。音が聞こえないときはメディア音量と出力先を確認し、中断や読み込みエラーの後は「再生」を押してください。</p>
       <h3>スピーカーで聴く</h3><p>PixelのBluetooth設定でスピーカーを接続し、メディアの出力先に選びます。スマホ単体でも楽しめます。</p>
-      <h3>入力の取り扱い</h3><p>アプリは入力した文章を送信せず、このページ内で分類します。マイクを使うと、Chromeが音声を認識サービスへ送る場合があります。「入力と結果を消去」を押すと、聞き取りと再生が止まり、この画面の文章と分類結果が消えます。すでに認識サービスへ送られた音声の取り扱いは、そのサービスの仕様に従います。</p></div>
-    <div id="sources-content" hidden><p>現在の音源は鈴の音と日本語の仮の合成音声です。真言の読み方や節回しには、宗派・寺院による違いがあります。</p><div id="mantra-guide"></div></div>
+    </details>
+    <details class="help-section" id="help-privacy"><summary>個人情報と音声の取り扱い</summary>
+      <p>個人情報・パスワード・仕事の機密は、書いたり話したりしないでください。</p>
+      <h3>文字を入力するとき</h3><p>文章はこの端末で分類します。アプリは入力した文章を送信せず、入力や録音の履歴も保存しません。</p>
+      <h3>マイクを使うとき</h3><p>文字起こしのため、音声がChromeの音声認識サービスへ送られる場合があります。初回案内を確認したことだけを、このブラウザに記憶します。</p>
+      <h3>入力を消したいとき</h3><p>「入力と結果を消去」を押すと、聞き取りと再生が止まり、この画面の文章と結果が消えます。すでに認識サービスへ送られた音声は、そのサービスの仕様に従って扱われます。</p>
+    </details>
+    <details class="help-section" id="help-mantras"><summary>真言と音源について</summary><p>現在の音源は鈴の音と日本語の仮の合成音声です。真言の読み方や節回しには、宗派・寺院による違いがあります。</p><div id="mantra-guide"></div></details>
+  </div></dialog>
+  <dialog id="mic-notice" aria-labelledby="mic-notice-title" aria-describedby="mic-notice-text"><div class="dialog-inner">
+    <h2 id="mic-notice-title">マイクを使う前に</h2>
+    <p id="mic-notice-text">話した音声は、文字起こしのためChromeの音声認識サービスへ送られる場合があります。</p>
+    <button id="privacy-details" type="button" class="text-action">使い方で詳しく見る</button>
+    <div class="notice-actions"><button id="use-mic" type="button" class="submit">マイクで話す</button>
+    <button id="use-text" type="button" class="text-action">文字で入力する</button></div>
   </div></dialog>
 </body>
 </html>

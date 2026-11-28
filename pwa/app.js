@@ -176,7 +176,16 @@ if (!Recognition || !window.isSecureContext) {
   mic.disabled = true;
   resetMic("この環境では、下の欄に文字で入力してください。");
 } else {
-  mic.addEventListener("click", () => {
+  const notice = get("mic-notice");
+  const noticeKey = "butta:mic-notice:v1:" + new URL("./", location.href).pathname;
+  let acknowledged = false;
+  try {
+    acknowledged = localStorage.getItem(noticeKey) === "yes";
+  } catch {
+    // Storage may be unavailable. Keep the acknowledgement in this page only.
+  }
+
+  function toggleMic() {
     if (recognition) {
       recognition.stop();
       get("mic-hint").textContent = "聞き取りを終了しています…";
@@ -187,6 +196,10 @@ if (!Recognition || !window.isSecureContext) {
     if (prefix.length >= input.maxLength) {
       resetMic("入力は300文字までです。続けるには文章を短くしてください。");
       input.focus();
+      return;
+    }
+    if (!acknowledged) {
+      notice.showModal();
       return;
     }
     let hint = "タップして話す";
@@ -224,6 +237,25 @@ if (!Recognition || !window.isSecureContext) {
       resetMic("マイクを開始できません。下の欄に入力できます。");
       input.focus();
     }
+  }
+  mic.addEventListener("click", toggleMic);
+  get("use-mic").addEventListener("click", () => {
+    acknowledged = true;
+    try {
+      localStorage.setItem(noticeKey, "yes");
+    } catch {
+      // In-memory acknowledgement is sufficient for the current page.
+    }
+    notice.close();
+    toggleMic();
+  });
+  get("use-text").addEventListener("click", () => {
+    notice.close();
+    input.focus();
+  });
+  get("privacy-details").addEventListener("click", () => {
+    notice.close();
+    openHelp("help-privacy");
   });
 }
 
@@ -261,19 +293,23 @@ for (const mantra of mantras) {
 }
 
 const dialog = get("info");
-for (const button of ["help", "sources", "about-track"]) {
-  get(button).addEventListener("click", () => {
-    const help = button === "help";
-    get("help-content").hidden = !help;
-    get("sources-content").hidden = help;
-    get("dialog-title").textContent = help ? "使い方" : "真言と音源について";
-    for (const details of guide.children) {
-      details.open = button === "about-track" && details.firstElementChild.textContent === selection?.deity;
-    }
-    dialog.showModal();
-    if (button === "about-track") guide.querySelector("details[open] > summary")?.focus();
-  });
+function openHelp(sectionId) {
+  cancelMic();
+  for (const section of dialog.querySelectorAll(".help-section")) {
+    section.open = section.id === sectionId;
+  }
+  for (const details of guide.children) {
+    details.open = sectionId === "help-mantras" && details.firstElementChild.textContent === selection?.deity;
+  }
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  if (sectionId) {
+    const summary = guide.querySelector("details[open] > summary") ?? get(sectionId).firstElementChild;
+    summary.focus();
+  }
 }
+get("help").addEventListener("click", () => openHelp());
+get("about-track").addEventListener("click", () => openHelp("help-mantras"));
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
