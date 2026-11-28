@@ -119,6 +119,7 @@ get("clear").addEventListener("click", () => {
   get("category").textContent = "";
   get("track-title").textContent = "あなたの真言";
   get("track-description").textContent = "心の声を待っています";
+  get("track-reading").textContent = "";
   get("audio-note").textContent = "仮音声・合成読み上げ";
   resetMic(mic.disabled ? "この環境では、下の欄に文字で入力してください。" : "タップして話す");
 });
@@ -137,6 +138,7 @@ get("message-form").addEventListener("submit", (event) => {
   get("category").textContent = selection.category;
   get("track-title").textContent = selection.deity + "の真言";
   get("track-description").textContent = selection.caption;
+  get("track-reading").textContent = selection.reading;
   get("convert").hidden = true;
   input.blur();
   playSelection();

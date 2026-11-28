@@ -67,6 +67,7 @@ textarea::placeholder { color: #7b6371; }
 .track { display: flex; align-items: center; gap: 12px; text-align: left; }
 .track h2 { font-size: 1.16rem; line-height: 1.35; }
 .track p { font-size: .92rem; color: var(--muted); line-height: 1.45; }
+#track-reading:not(:empty) { margin: 8px 0 2px; padding: 8px 12px; border-radius: 12px; background: #fff8fc; font-size: 1rem; font-weight: 600; line-height: 1.65; overflow-wrap: anywhere; }
 .lotus { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; flex: none; color: white; background: linear-gradient(145deg,#ee7ca2,#c23b6e); box-shadow: 0 3px 6px #9f41662b; }
 .lotus svg { width: 33px; height: 33px; }
 .status-pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 7px auto; padding: 3px 12px; border: 1px solid #e9c0d1; border-radius: 99px; background: #fff8fc; color: var(--muted); font-weight: 700; font-size: .93rem; }
