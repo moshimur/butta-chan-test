@@ -5,6 +5,7 @@ const input = get("message");
 const audio = get("audio");
 const mic = get("mic");
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const exampleMantra = mantras.find((mantra) => mantra.deity === "薬師如来");
 let selection = null;
 let recognition = null;
 let playbackId = 0;
@@ -106,6 +107,24 @@ function updateCount() {
   get("count").textContent = input.value.length + " / 300";
   get("convert").hidden = !input.value.trim();
 }
+
+function showTrack(track, isExample = false) {
+  selection = track;
+  get("example-label").hidden = !isExample;
+  get("play-label").textContent = isExample ? "見本を聴く" : "再生する";
+  get("category").textContent = isExample ? "" : track.category;
+  get("track-title").textContent = track.deity + "の真言";
+  get("track-description").textContent = track.caption;
+  get("track-reading").textContent = track.reading;
+  get("audio-note").textContent = track.audioLabel;
+}
+
+function showExample() {
+  showTrack(exampleMantra, true);
+  renderPlayer("idle", "待機中");
+}
+
+showExample();
 get("clear").addEventListener("click", () => {
   cancelMic();
   selection = null;
@@ -116,11 +135,7 @@ get("clear").addEventListener("click", () => {
   }
   input.value = "";
   updateCount();
-  get("category").textContent = "";
-  get("track-title").textContent = "あなたの真言";
-  get("track-description").textContent = "心の声を待っています";
-  get("track-reading").textContent = "";
-  get("audio-note").textContent = "仮音声・合成読み上げ";
+  showExample();
   resetMic(mic.disabled ? "この環境では、下の欄に文字で入力してください。" : "タップして話す");
 });
 input.addEventListener("input", () => {
@@ -134,11 +149,7 @@ get("message-form").addEventListener("submit", (event) => {
     input.reportValidity();
     return;
   }
-  selection = classify(input.value);
-  get("category").textContent = selection.category;
-  get("track-title").textContent = selection.deity + "の真言";
-  get("track-description").textContent = selection.caption;
-  get("track-reading").textContent = selection.reading;
+  showTrack(classify(input.value));
   get("convert").hidden = true;
   input.blur();
   playSelection();
