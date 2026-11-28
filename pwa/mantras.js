@@ -11,6 +11,7 @@ const templeSources = {
 const mantras = [
   {
     category: "金銭", deity: "毘沙門天", reading: "おん べいしらまんだや そわか",
+    caption: "暮らしの安泰と福徳を願う、守りの仏さま",
     tradition: "仏法を守る天部の尊格です。信貴山では福徳を授ける存在として信仰され、暮らしの安泰や商売繁盛も願われてきました。",
     pairing: "暮らしを支える福徳との縁から、お金についてのひとことにこの真言を選びました。",
     sources: ["shigisan", "pilgrimage"],
@@ -19,6 +20,7 @@ const mantras = [
   },
   {
     category: "怒り", deity: "不動明王", reading: "のうまく さんまんだ ばざらだん せんだ まかろしゃだ そわたや うんたらた かんまん",
+    caption: "炎を背に、慈悲の心で人々を守る明王",
     tradition: "厳しい表情を見せる明王です。その姿には、煩悩を焼き払い、人を救うという慈悲のはたらきが表されています。",
     pairing: "怒りを口にした瞬間の熱さに、不動明王の炎の姿を重ねました。",
     sources: ["anyoji", "pilgrimage"],
@@ -27,6 +29,7 @@ const mantras = [
   },
   {
     category: "疲労", deity: "薬師如来", reading: "おん ころころ せんだり まとうぎ そわか",
+    caption: "疲れた心に寄り添う、安らぎの仏さま",
     tradition: "人々の心身の苦しみに寄り添う如来です。病の平癒や日々の安らぎを願う信仰と結びついています。",
     pairing: "「疲れた」とこぼしたときに思い浮かぶ安らぎから、薬師如来の真言を選びました。",
     sources: ["hoshoji", "sanuki"],
@@ -35,6 +38,7 @@ const mantras = [
   },
   {
     category: "不安", deity: "文殊菩薩", reading: "おん あらはしゃ のう",
+    caption: "迷う心に智慧の光をともす菩薩",
     tradition: "智慧を象徴する菩薩です。仏教でいう智慧は、物事をありのままに見きわめる力と結びついています。",
     pairing: "先が見えず迷う気持ちに、物事を見通す智慧のイメージを重ねました。",
     sources: ["hoshoji", "pilgrimage"],
@@ -43,6 +47,7 @@ const mantras = [
   },
   {
     category: "願い", deity: "聖観音菩薩", reading: "おん あろりきゃ そわか",
+    caption: "人々の声に耳を傾ける、慈悲の菩薩",
     tradition: "聖観音は観音菩薩の基本となるお姿です。観音菩薩は、人々の声に耳を傾け、苦しみに応じて救う慈悲の菩薩として信仰されています。",
     pairing: "そっと口にした願いに耳を傾ける姿を思い、選びました。分類に当てはまらない「ひとこと」にも、この真言が流れます。",
     sources: ["engakuji", "sanuki"],

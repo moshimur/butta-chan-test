@@ -20,36 +20,21 @@ for (const wave of document.querySelectorAll(".wave")) {
 
 function renderPlayer(next, label) {
   mode = next;
-  document.body.classList.toggle("has-selection", Boolean(selection));
   get("about-track").hidden = !selection;
   document.body.classList.toggle("playing", next === "playing");
   get("status").textContent = label;
   const busy = next === "playing" || next === "loading";
   document.body.classList.toggle("playback-active", busy);
-  get("mobile-title").textContent = selection?.deity ?? "";
-  get("mobile-status").textContent = label;
+  get("play").hidden = busy;
+  get("stop").hidden = !busy;
   get("play").disabled = !selection || busy;
   get("stop").disabled = !busy;
-}
-
-function formatTime(seconds) {
-  const whole = Number.isFinite(seconds) ? Math.floor(seconds) : 0;
-  return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
-}
-
-function renderTime() {
-  const elapsed = selection ? audio.currentTime : 0;
-  const duration = selection ? audio.duration : 0;
-  get("elapsed").textContent = formatTime(elapsed);
-  get("duration").textContent = formatTime(duration);
-  get("progress").value = duration > 0 ? elapsed / duration : 0;
 }
 
 function stopPlayback() {
   playbackId++;
   audio.pause();
   if (audio.readyState > 0) audio.currentTime = 0;
-  renderTime();
   renderPlayer("idle", selection ? "停止中" : "待機中");
 }
 
@@ -80,7 +65,6 @@ function playSelection() {
   }
   get("audio-note").textContent = selection.audioLabel;
   renderPlayer("loading", "準備中");
-  renderTime();
   // Keep play() in the tap handler so mobile Chrome grants media playback.
   audio.play().then(() => {
     if (id === playbackId && !audio.paused) renderPlayer("playing", "ループ再生中");
@@ -114,15 +98,13 @@ audio.addEventListener("error", () => {
   renderPlayer("idle", "読込エラー");
   get("audio-note").textContent = "音源を読み込めませんでした。「再生」で再試行できます。";
 });
-for (const event of ["loadedmetadata", "durationchange", "timeupdate", "emptied"]) {
-  audio.addEventListener(event, renderTime);
-}
 get("play").addEventListener("click", playSelection);
 get("stop").addEventListener("click", stopPlayback);
 
 function updateCount() {
   input.setCustomValidity("");
   get("count").textContent = input.value.length + " / 300";
+  get("convert").hidden = !input.value.trim();
 }
 get("clear").addEventListener("click", () => {
   cancelMic();
@@ -134,10 +116,9 @@ get("clear").addEventListener("click", () => {
   }
   input.value = "";
   updateCount();
-  get("category").textContent = "—";
-  get("deity").textContent = "—";
+  get("category").textContent = "";
   get("track-title").textContent = "あなたの真言";
-  get("reading").textContent = "心の声を待っています";
+  get("track-description").textContent = "心の声を待っています";
   get("audio-note").textContent = "仮音声・合成読み上げ";
   resetMic(mic.disabled ? "この環境では、下の欄に文字で入力してください。" : "タップして話す");
 });
@@ -154,9 +135,9 @@ get("message-form").addEventListener("submit", (event) => {
   }
   selection = classify(input.value);
   get("category").textContent = selection.category;
-  get("deity").textContent = selection.deity;
   get("track-title").textContent = selection.deity + "の真言";
-  get("reading").textContent = selection.reading;
+  get("track-description").textContent = selection.caption;
+  get("convert").hidden = true;
   input.blur();
   playSelection();
   if (window.matchMedia("(max-width: 750px)").matches) {

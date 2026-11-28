@@ -9,9 +9,9 @@
   <title>ブッタちゃん（PWAテスト版） ｜ 心の声を、踊りに。</title>
   <link rel="icon" href="./assets/butta.webp">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./style.css?v=help-1">
-  <script src="./mantras.js" defer></script>
-  <script src="./app.js?v=help-1" defer></script>
+  <link rel="stylesheet" href="./style.css?v=solo-1">
+  <script src="./mantras.js?v=solo-1" defer></script>
+  <script src="./app.js?v=solo-1" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -22,6 +22,8 @@
     <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="18.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></symbol>
     <symbol id="i-lotus" viewBox="0 0 32 32"><path d="M16 24C10 19 10 12 16 6c6 6 6 13 0 18Zm0 0C9 24 4 20 3 13c4 0 7 1 10 4m3 7c7 0 12-4 13-11-4 0-7 1-10 4M5 25c4 2 8 3 11 1 4 2 8 1 11-1"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 13 8-13 8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
     <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></symbol>
   </svg>
   <header><div class="header-inner">
@@ -30,40 +32,35 @@
   </div></header>
   <main>
     <section class="hero" aria-labelledby="tagline">
-      <div class="hero-copy"><h1 id="tagline">心の声を、<br><em>踊りに。</em></h1>
-        <p>言えなかった本音を、仏さまの真言へ。<br>ブッタちゃんが、あなたの声で踊ります。</p>
+      <div class="hero-art">
+        <span class="notes left" aria-hidden="true">♪</span>
+        <img class="mascot" src="./assets/butta.webp" alt="ヘッドホンをつけて踊るブッタちゃん" width="768" height="768">
+        <span class="notes right" aria-hidden="true">♫</span>
       </div>
-      <div class="hero-art"><div class="rings"></div><img class="mascot" src="./assets/butta.webp" alt="ヘッドホンをつけ、片足を上げて踊るブッタちゃん" width="768" height="768"></div>
+      <h1 id="tagline">心の声を、<em>踊りに。</em></h1>
+      <p>あなたの気持ちを聞かせてね</p>
     </section>
-    <div class="workspace">
-      <section class="card input-card" aria-labelledby="input-title">
-        <div class="card-heading"><span class="icon-box"><svg><use href="#i-mic"/></svg></span><h2 id="input-title">心の声を聞かせて</h2></div>
-        <div class="voice-area">
-          <div class="mic-row"><div class="wave" aria-hidden="true"></div><button id="mic" class="mic" type="button" aria-label="マイクで音声入力を始める" aria-describedby="mic-hint" aria-pressed="false"><svg><use href="#i-mic"/></svg></button><div class="wave reverse" aria-hidden="true"></div></div>
-          <p id="mic-hint" role="status">タップして話す</p>
-        </div>
-        <div class="divider"><span>または文字で入力</span></div>
-        <form id="message-form">
-          <label class="sr" for="message">心の声</label>
-          <div class="field"><textarea id="message" rows="2" maxlength="300" required autocomplete="off" spellcheck="false" placeholder="たとえば、今日はちょっと疲れたな…"></textarea><span id="count" aria-hidden="true">0 / 300</span></div>
-          <div class="input-actions"><button type="submit" class="submit"><svg><use href="#i-note"/></svg>真言をループ再生</button>
-          <button id="clear" type="button">入力と結果を消去</button></div>
-        </form>
-      </section>
-      <section class="card player-card" id="player" aria-labelledby="player-title">
-        <div class="card-heading"><span class="icon-box"><svg><use href="#i-sound"/></svg></span><h2 id="player-title">真言プレイヤー</h2><span id="status" class="status" role="status">待機中</span></div>
-        <div class="track">
-          <div class="record" aria-hidden="true"><div><svg><use href="#i-lotus"/></svg></div></div>
-          <div class="track-copy"><div class="eyebrow">MANTRA</div><h3 id="track-title">あなたの真言</h3><p id="reading">心の声を待っています</p></div>
-        </div>
-        <dl class="result"><div><dt>カテゴリ</dt><dd id="category">—</dd></div><div><dt>対応する尊格</dt><dd id="deity">—</dd></div></dl>
-        <div class="timeline"><progress id="progress" value="0" max="1" aria-label="再生位置"></progress><div><span id="elapsed">0:00</span><span id="duration">0:00</span></div></div>
-        <div class="transport"><span class="mobile-now" aria-hidden="true"><strong id="mobile-title"></strong><span id="mobile-status"></span></span><button id="play" type="button" disabled><svg><use href="#i-play"/></svg>再生</button><button id="stop" type="button" disabled><svg><use href="#i-stop"/></svg>停止</button></div>
-        <p class="audio-note" id="audio-note" role="status">仮音声・合成読み上げ</p>
-        <button id="about-track" class="about-track" type="button" hidden>この真言について</button>
-        <audio id="audio" preload="metadata" loop></audio>
-      </section>
-    </div>
+    <section class="input-card" aria-label="心の声を聞かせて">
+      <div class="mic-row"><div class="wave" aria-hidden="true"></div><button id="mic" class="mic" type="button" aria-label="マイクで音声入力を始める" aria-describedby="mic-hint" aria-pressed="false"><svg><use href="#i-mic"/></svg></button><div class="wave reverse" aria-hidden="true"></div></div>
+      <p id="mic-hint" role="status">タップして話す</p>
+      <form id="message-form">
+        <label for="message">または文字で入力</label>
+        <div class="field"><textarea id="message" rows="2" maxlength="300" required autocomplete="off" spellcheck="false" placeholder="たとえば、今日はちょっと疲れたな…"></textarea><span id="count" aria-hidden="true">0 / 300</span></div>
+        <button type="submit" class="submit" id="convert" hidden><svg><use href="#i-note"/></svg>真言をループ再生</button>
+      </form>
+    </section>
+    <section class="player-card" id="player" aria-labelledby="track-title">
+      <div class="track">
+        <span class="lotus" aria-hidden="true"><svg><use href="#i-lotus"/></svg></span>
+        <div><h2 id="track-title">あなたの真言</h2><p id="track-description">心の声を待っています</p></div>
+      </div>
+      <div class="status-pill"><svg aria-hidden="true"><use href="#i-volume"/></svg><span id="status" role="status">待機中</span></div>
+      <div class="transport"><button id="play" type="button" disabled><svg><use href="#i-play"/></svg>再生する</button><button id="stop" type="button" hidden><svg><use href="#i-stop"/></svg>停止する</button></div>
+      <button id="about-track" class="about-track" type="button" hidden>この真言について詳しく読む<span aria-hidden="true"> ›</span></button>
+      <div class="track-meta"><span id="category"></span><span id="audio-note" role="status">仮音声・合成読み上げ</span></div>
+      <audio id="audio" preload="metadata" loop></audio>
+    </section>
+    <button id="clear" type="button"><svg aria-hidden="true"><use href="#i-trash"/></svg>入力と結果を消去</button>
   </main>
   <dialog id="info" aria-labelledby="dialog-title"><div class="dialog-inner"><form method="dialog"><button class="close" aria-label="閉じる">×</button></form><h2 id="dialog-title">使い方</h2>
     <details class="help-section" id="help-play"><summary>ブッタちゃんの遊び方</summary><ol><li>マイクをタップして話すか、入力欄に気持ちを書きます。</li><li>言葉を確認し、「真言をループ再生」を押します。スマホだけで音とダンスを楽しめます。</li><li>真言は繰り返し流れます。「停止」で音と踊りが止まります。</li></ol>
